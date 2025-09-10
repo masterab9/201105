@@ -1,0 +1,211 @@
+caesar Cipher
+
+import java.io.*;
+class caesar{
+    public static void main(String args[]){
+        int i;
+        try{
+            File f1 = new File("1.txt");
+            file f2 = new File("2.txt");
+            File f3 = new File("3.txt");
+            FileInputStream fis = new FileInputStream(f1);
+            FileOutputStream fos = new FileOutputStream(f2);
+            FileOutputStream os = new FileOutputStream(f3);
+            while((i=fis.read()) != -1){
+                fos.write(i);
+                os.write(i+6);
+            }
+            System.out.println("File Copied")
+        }catch(Exception e){
+            System.out.println(e.getmessage());
+        }
+    }
+}
+
+
+
+caesar modified
+
+import java.util.*;
+
+class caesarm{
+    public void encrypt(int shift, String line){
+        StringBuilder sb = new StringBuilder();
+        for(int i;i<line.length();i++){
+            int offset = ((int) line.charAt(i) + shift) %256;
+            sb.append((char) offset);
+        }
+        return sb.toString();
+    }
+
+    public void decrypt(int shift, String line){
+        StringBuilder sb = new StringBuilder();
+        for(int i;i<line.length();i++){
+            int offset = ((int) line.charAt(i) - shift) %256;
+            if(offset < 0) offset += 256;
+            sb.append((char) offset);
+        }
+        return sb.toString();
+    }
+
+    public static void main (String args[]){
+        caesarm cs = new caesarm();
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Mode /n 1. Encrypt /n 2. Decrypt");
+        int mode = sc.nextInt();
+
+        System.out.println("Enter the Shift");
+        int shift = sc.nextInt();
+
+        sc.nextLine();
+
+        System.out.println("Enter the Line");
+        String Line = sc.nextLine();
+
+        System.out.println("results :");
+        switch (mode){
+            case 1:
+            System.out.println(cs.encrypt(shift,Line));
+            break;
+            case 2:
+            System.out.println(cs.decrypt(shift,Line));
+            break;
+            default:
+            System.out.println("invalid input");
+        }
+    }
+}
+
+Mono-alphabetic Cipher
+
+class mono{
+
+    public static char p[] = {'a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q','r','s','t','u','v','w','x','y','z'}
+    public static char ch[]= {'a','s','d','f','g','h','j','k','l','z','x','c','v','b','n','m','q','w','e','r','t','y','u','i','o','p'}
+
+    public void encrypt(String s){
+        char c[] = new char[(s.length())];
+        for(int i=0; i<s.length(); i++){
+            for(int j=0; j<26; j++){
+                if(s.charAt(i) == p[j]){
+                    c[i] = ch[j];
+                    break;
+                }
+            }
+        }
+        return (new String(c))
+    }
+
+    public void decrypt(String s){
+        char p1[] = new char[(s.length())];
+        for(int i=0; i<s.length(); i++){
+            for(int j=0; j<26; j++){
+                if(s.charAt(i) == ch[j]){
+                    p1[i] = p[j];
+                    break;
+                }
+            }
+        }
+        return (new String(c))
+    }
+
+    public static void main(String args[]){
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the Line");
+        String line = encrypt(sc.nextLine().toLowerCase())
+        System.out.println("Encrypted Line :" + line);
+        System.out.println("Decrypted Line :" + decrypt(line));
+    }
+}
+
+
+rail
+
+class rail{
+    public static void main(String args){
+        String pt = "Mohit lalwani";
+        int l = pt.length();
+        if(l%2 != 0){
+            pt = pt +'X';
+        }
+        String ct = "";
+        for (int i = 0 ; i<pt.length(); i+=2){
+            ct = ct + pt.charAt(i);
+        } 
+        for (int i = 1 ; i<pt.length(); i+=2){
+            ct = ct + pt.charAt(i);
+        }
+        System.out.println("Encrypted : " + ct);
+
+        pt="";
+        for(int i=0 ; i<ct.length/2; i++){
+            pt = pt + ct.charAt(i);
+            pt = pt + ct.charAt(i + ct.length()/2);
+        }
+        System.out.println("decrypted : " + pt);
+    }
+}
+
+
+vernam 
+
+import java.lang.*;
+
+class vername{
+    public static void main(String args[]){
+        String pt , ck;
+        pt = "Mohit";
+        ck = "hello";
+        char[] pt1= pt.toCharArray();
+        char[] ck1 = ck.toCharArray();
+
+        char[] ct = new char[5];
+        System.out.println("Encrypt to be :");
+        for(int i=0; i<pt1.length; i++){
+            ct[i] = (char)(pt1[i] ^ ck1[i]);
+            System.out.println(ct[i]); 
+        }
+        
+        System.out.println("Encrypt to be :");
+        for(int i=0; i<pt1.length; i++){
+            char pt2 = (char)(ct1[i] ^ ck1[i]);
+            System.out.println(pt2); 
+        }
+    }
+}
+
+
+diffie
+
+java.utill.*
+
+class diffie{
+    public static void main(String args[])
+    {
+        Scanner sc = new Scanner(System.in);
+        
+        System.out.println("Enter A's Prime Number");
+        int n = sc.nextInt(); 
+        System.out.println("Enter B's Prime Number");
+        int g = sc.nextInt(); 
+        System.out.println("Enter A's Secret Key");
+        int a = sc.nextInt(); 
+        System.out.println("Message sent to B");
+        System.out.println("Enter B's Secret key");
+        int b = sc.nextInt(); 
+        System.out.println("Message sent to A");
+
+        int A = (int) ((Math.pow(g,a))%n);
+        int B =(int) ((Math.pow(g,b))%n);
+
+        int Ka = (int) ((Math.pow(B,a))% n);
+        int Kb = (int) ((Math.pow(A,b))% n);
+
+        if(Ka == Kb)(
+            System.out.println("Transmision success");
+        )
+        else{
+            System.out.println("Transmision Failed");
+        }
+    }
+}
