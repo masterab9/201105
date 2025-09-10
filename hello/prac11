@@ -1,0 +1,47 @@
+Practical 11 - Zone-Based Policy Firewall (ZPF)
+Router Configuration
+ciscoRouter 1:
+r1(config)#int g0/1
+r1(config-if)# ip address 192.168.1.1 255.255.255.0
+r1(config-if)#no shut
+r1(config-if)#int s0/0/0
+r1(config-if)#ip address 10.1.1.1 255.255.255.252
+r1(config-if)#no shut
+
+Router 2:
+r2(config)#int s0/0/0
+r2(config-if)#ip address 10.1.1.2 255.255.255.252
+r2(config-if)#no shut
+r2(config-if)#int s0/0/1
+r2(config-if)#ip address 10.2.2.2 255.255.255.252
+r2(config-if)#no shut
+
+Router 3:
+r3(config)#int g0/1
+r3(config-if)#ip address 192.168.3.1 255.255.255.0
+r3(config-if)#no shut
+r3(config-if)#int s0/0/1
+r3(config-if)#ip address 10.2.2.1 255.255.255.252
+r3(config-if)#no shut
+Enable Security Technology Package (Router 3)
+ciscor3(config)#license boot module c1900 technology-package securityk9
+r3#reload
+Firewall Zone Configuration (Router 3)
+ciscor3(config)#zone security IN-ZONE
+r3(config)#zone security OUT-ZONE
+r3(config)# access-list 101 permit ip 192.168.3.0 0.0.0.255 any
+r3(config)# class-map type inspect match-all IN-NET-CLASS-MAP
+r3(config-cmap)# match access-group 101
+
+r3(config)# policy-map type inspect IN-2-OUT-PMAP
+r3(config-pmap)# class type inspect IN-NET-CLASS-MAP
+r3(config-pmap-c)# inspect
+
+r3(config)# zone-pair security IN-2-OUT-ZPAIR source IN-ZONE destination OUT-ZONE
+r3(config-sec-zone-pair)# service-policy type inspect IN-2-OUT-PMAP
+
+r3(config)# interface g0/1
+r3(config-if)# zone-member security IN-ZONE
+r3(config)# interface s0/0/1
+r3(config-if)# zone-member security OUT-ZONE
+
